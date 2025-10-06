@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taksilaskuri</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #121212;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      background-color: #2a2a2a;
+      color: #fff;
+    }
+    button {
+      width: 100%;
+      background-color: #00bcd4;
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #00a0b5;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+    footer {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🚖 Taksilaskuri</h2>
+    <p>Laske matkasi hinta kilometri-, aika- ja lähtömaksuperusteisesti</p>
+
+    <label>Matkan pituus (km)</label>
+    <input id="km" type="number" placeholder="12.5" />
+
+    <label>Aika (minuutit)</label>
+    <input id="min" type="number" placeholder="45" />
+
+    <label>Kilometrihinta (€ / km)</label>
+    <input id="kmPrice" type="number" placeholder="1.20" step="0.01" />
+
+    <label>Tuntihinta (€ / h)</label>
+    <input id="hourPrice" type="number" placeholder="45.00" step="0.01" />
+
+    <label>Lähtömaksu (€)</label>
+    <input id="startPrice" type="number" placeholder="5.50" step="0.01" />
+
+    <button onclick="calculate()">Laske hinta</button>
+
+    <div id="result" class="result">Arvioitu hinta: -</div>
+  </div>
+
+  <footer>© 2025 Oma Taksilaskuri | Tehty omaksi avuksi 🖤</footer>
+
+  <script>
+    function calculate() {
+      const km = parseFloat(document.getElementById('km').value);
+      const min = parseFloat(document.getElementById('min').value);
+      const kmPrice = parseFloat(document.getElementById('kmPrice').value);
+      const hourPrice = parseFloat(document.getElementById('hourPrice').value);
+      const startPrice = parseFloat(document.getElementById('startPrice').value);
+
+      if (isNaN(km) || isNaN(min) || isNaN(kmPrice) || isNaN(hourPrice) || isNaN(startPrice)) {
+        document.getElementById('result').innerText = "Täytä kaikki kentät!";
+        return;
+      }
+
+      const price = startPrice + (km * kmPrice) + ((min / 60) * hourPrice);
+      document.getElementById('result').innerText = `Arvioitu hinta: ${price.toFixed(2)} €`;
+    }
+  </script>
+</body>
+</html>
+
+
